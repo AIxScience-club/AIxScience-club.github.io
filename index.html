@@ -48,6 +48,7 @@
     }
 
     nav .logo {
+      white-space: nowrap;
       font-family: var(--serif);
       font-size: 1.1rem;
       font-weight: 600;
@@ -58,7 +59,8 @@
 
     nav .nav-links {
       display: flex;
-      gap: 1.8rem;
+      flex-wrap: wrap;
+      gap: 1.15rem;
       list-style: none;
     }
 
@@ -389,6 +391,7 @@
     <ul class="nav-links">
       <li><a href="#mission">Mission</a></li>
       <li><a href="#programs">Programs</a></li>
+      <li><a href="/hackathons/dec-2026/">Hackathon</a></li>
       <li><a href="#reading-group">Reading Group</a></li>
       <li><a href="#readings">Readings</a></li>
       <li><a href="#join">Join</a></li>
@@ -458,6 +461,14 @@
         <div class="detail">
           <h3>Reading Group</h3>
           <p>Read and discuss one frontier paper per week at the intersection of AI and science. Everyone presents, everyone learns. Papers selected by community vote.</p>
+        </div>
+      </div>
+
+      <div class="schedule-item">
+        <div class="freq">Dec 2026</div>
+        <div class="detail">
+          <h3>AI &times; Science Hackathon</h3>
+          <p>Our kickoff event, December 11&ndash;14 2026 in Kresge Library: three days in which fourteen teams went from an idea to something running. <a href="/hackathons/dec-2026/">See what teams built &rarr;</a></p>
         </div>
       </div>
 
