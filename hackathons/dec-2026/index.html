@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What teams built — AI × Science Hackathon, December 2026</title>
+  <meta name="description" content="An archive of the projects built at the Scripps Research AI x Science Hackathon, December 11-14, 2026.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAFAF7;
+      --text: #1a1a1a;
+      --text-secondary: #555;
+      --accent: #2c4a2c;
+      --accent-light: #3d6b3d;
+      --border: #e0ddd5;
+      --card-bg: #fff;
+      --card-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      --gold: #8a6d1f;
+      --serif: 'EB Garamond', 'Georgia', serif;
+      --sans: 'Inter', -apple-system, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    ::selection { background-color: rgba(44, 74, 44, 0.15); color: inherit; }
+
+    body {
+      font-family: var(--serif);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Navigation ── */
+    nav {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    nav .logo {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    nav .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+
+    nav .nav-links a {
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav .nav-links a:hover { color: var(--text); }
+
+    main { max-width: 720px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ── Hero ── */
+    .hero { padding: 5rem 0 3rem; border-bottom: 1px solid var(--border); }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: 2.8rem;
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 em { font-style: italic; }
+
+    .hero .subtitle {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 600px;
+    }
+
+    .hero .affiliation {
+      margin-top: 1.2rem;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* ── Sections ── */
+    section { padding: 3.5rem 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
+
+    section h2 {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-note {
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 2.2rem;
+      max-width: 620px;
+    }
+
+    /* ── Project cards ── */
+    .project {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      box-shadow: var(--card-shadow);
+      padding: 1.6rem 1.7rem;
+      margin-bottom: 1.1rem;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+
+    a.project {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    a.project:hover {
+      box-shadow: 0 2px 10px rgba(0,0,0,0.09);
+      border-color: #cfccc2;
+    }
+
+    .project--award { border-left: 3px solid var(--gold); }
+
+    .project__meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project__award {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .project__theme {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .project h3 {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+    }
+
+    .project p {
+      font-family: var(--serif);
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 0.9rem;
+    }
+
+    .project__team {
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+
+    .project__cta {
+      display: inline-block;
+      margin-top: 0.9rem;
+      font-family: var(--sans);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    a.project:hover .project__cta { color: var(--accent-light); }
+
+    /* ── Footer ── */
+    footer {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 3rem 0 2rem; }
+      .hero h1 { font-size: 2.1rem; }
+      nav { flex-direction: column; gap: 1rem; }
+      nav .nav-links { gap: 1.1rem; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="logo">AI × Science</a>
+    <ul class="nav-links">
+      <li><a href="/#mission">Mission</a></li>
+      <li><a href="/#programs">Programs</a></li>
+      <li><a href="/#reading-group">Reading Group</a></li>
+      <li><a href="/#join">Join</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <section class="hero">
+      <h1>What teams <em>built</em></h1>
+      <p class="subtitle">
+        Fourteen projects from the Scripps Research AI × Science Hackathon — three days
+        in which most teams went from an idea to something running, built with Claude Code
+        alongside AWS and the Garibaldi HPC.
+      </p>
+      <p class="affiliation">December 11–14, 2026 · Kresge Library, Scripps Research</p>
+    </section>
+
+    <section>
+      <h2>Winners</h2>
+      <p class="section-note">
+        The top three were chosen by three faculty judges with Claude as a fourth judge,
+        scored on impact, interdisciplinary reach and execution. Claude's Choice was the
+        AI judge's own pick.
+      </p>
+
+      <div class="project project--award">
+        <div class="project__meta">
+          <span class="project__award">&#9733; First place</span>
+          <span class="project__theme">Knowledge agents &middot; collaboration</span>
+        </div>
+        <h3>The Mindflayer</h3>
+        <p>
+          A federation of personal knowledge agents, one per researcher, that work together
+          without anyone having to adopt a shared vocabulary. Each &ldquo;brain&rdquo; keeps
+          its own terms and its own privacy settings, and the translating happens at the
+          interface &mdash; so a biomechanist and a chemist can work out that they mean the
+          same thing by different words. Tested on whether two brains could reach that shared
+          understanding without leaking what each had been told to hold back.
+        </p>
+        <p class="project__team">Andrew Clark, Ian Newman</p>
+      </div>
+
+      <div class="project project--award">
+        <div class="project__meta">
+          <span class="project__award">&#9733; Second place</span>
+          <span class="project__theme">In vivo research &middot; lab tooling</span>
+        </div>
+        <h3>Colony</h3>
+        <p>
+          Colony management for in vivo work, built to replace the spreadsheet most groups
+          still run on. It tracks cages, genotypes, dosing and samples, plans crosses, and
+          drafts study designs with the numbers filled in from the real records. Its best
+          trick is assembling a cohort to match a set of criteria &mdash; otherwise hours of
+          reading spreadsheets. Every step needs human confirmation, and animal welfare
+          limits are encoded as rules that cannot be overridden.
+        </p>
+        <p class="project__team">Rama Aldakhlallah, Prakhyat Mathur</p>
+      </div>
+
+      <div class="project project--award">
+        <div class="project__meta">
+          <span class="project__award">&#9733; Third place</span>
+          <span class="project__theme">Antibody design &middot; simulation</span>
+        </div>
+        <h3>DynamicCraft-Harness</h3>
+        <p>
+          An agentic harness that closes the loop from antibody design to validation. A
+          planner agent interrogates the design brief and then holds to it, handing off in
+          turn to structure prediction, docking, and a molecular dynamics agent that picks
+          its own simulation settings. Demonstrated on the harder case of designing an
+          antibody that has to bind two targets at once.
+        </p>
+        <p class="project__team">Jiahao Zhang</p>
+      </div>
+
+      <div class="project project--award">
+        <div class="project__meta">
+          <span class="project__award">&#9733; Claude's Choice</span>
+          <span class="project__theme">Structural biology &middot; drug discovery</span>
+        </div>
+        <h3>Dead enzymes, live pockets</h3>
+        <p>
+          Asks whether a binding pocket that survives after an enzyme has lost its catalytic
+          activity was kept for a reason &mdash; and might therefore be worth aiming a drug
+          at. Built a pipeline across a family of human pseudoenzymes, settled on a scoring
+          threshold, then tested it against a second family rather than stopping at the first
+          encouraging result.
+        </p>
+        <p class="project__team">Lucas do Amaral Martins</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Also built</h2>
+      <p class="section-note">
+        Where a team shared a repository the card links out; the rest presented from slides
+        or kept their code private while the underlying work is unpublished.
+      </p>
+
+      <a class="project" href="https://github.com/samfield1/labile">
+        <div class="project__meta"><span class="project__theme">Computational chemistry &middot; synthesis</span></div>
+        <h3>Labile + Claude Chemistry</h3>
+        <p>
+          Transition states you can simply draw. Instead of the usual cycle of setting
+          restraints by hand in a molecular viewer, Labile takes a sketched structure and
+          relaxes it into something close enough to give a useful energy difference in
+          seconds. Benchmarked against published high-level calculations across a dozen total
+          syntheses, where the prepared geometries picked the right product even where the
+          energy method alone did not. A companion NMR-prediction tool came with it.
+        </p>
+        <p class="project__team">Sam Mansfield</p>
+        <span class="project__cta">View repo &rarr;</span>
+      </a>
+
+      <div class="project">
+        <div class="project__meta"><span class="project__theme">Agentic AI &middot; research methodology</span></div>
+        <h3>Can autoresearch supervise itself?</h3>
+        <p>
+          Put a supervisor agent over an automated research run and asked what it would
+          catch. Auditing dozens of experiments, it found two real defects that between them
+          had manufactured what looked like a scientific plateau; the results jump once they
+          are removed. The lesson is that a plateau does not merely resist progress, it hides
+          bugs &mdash; so the supervisor needs a loop genuinely independent of the
+          researcher's.
+        </p>
+        <p class="project__team">Salvatore Loguercio</p>
+      </div>
+
+      <div class="project">
+        <div class="project__meta"><span class="project__theme">Virtual cells &middot; benchmarking</span></div>
+        <h3>NeoPerturb</h3>
+        <p>
+          A benchmark for the claim that virtual cell models can stand in for wet lab
+          screening. It tests the perturbation classes that introduce interactions between
+          genes &mdash; precisely the regime earlier benchmarks avoided. Across a large set
+          of published RNA-seq datasets, both specialised and general-purpose models fell
+          well behind the experiments. A clean negative, reported as one.
+        </p>
+        <p class="project__team">Tian-hao Zhang</p>
+      </div>
+
+      <a class="project" href="https://github.com/brick1233/MOLT_MultiOmic_LLM_Tool">
+        <div class="project__meta"><span class="project__theme">Multi-omics &middot; disease mechanism</span></div>
+        <h3>MOLT v1</h3>
+        <p>
+          Multi-omics tooling pointed at a single rare retinal disease, spanning genomics,
+          proteomics, metabolomics and phenomics at once. The design decision that mattered
+          was organising the literature first, so the system can propose an approach suited
+          to the case rather than a generic one. It surfaced connections between features
+          that had not been reported before &mdash; with the author first to say that a human
+          in the loop remains essential.
+        </p>
+        <p class="project__team">Jakob Vucelic-Frick</p>
+        <span class="project__cta">View repo &rarr;</span>
+      </a>
+
+      <div class="project">
+        <div class="project__meta"><span class="project__theme">Protein disorder &middot; metagenomics</span></div>
+        <h3>Oceans of Disorder</h3>
+        <p>
+          Treats the ocean as a natural experiment in protein disorder: tens of millions of
+          metagenome protein sequences that already carry the depth and temperature they came
+          from. Candidates were narrowed by correlation, filtered for artifacts, then put
+          through molecular dynamics at both extremes of the range. The next step is a
+          wet-lab swap to test whether the disordered region really is what matters.
+        </p>
+        <p class="project__team">Gabriel Xianwei Ong</p>
+      </div>
+
+      <div class="project">
+        <div class="project__meta"><span class="project__theme">Clinical trials &middot; machine learning</span></div>
+        <h3>Predicting clinical trial termination</h3>
+        <p>
+          Predicts whether a clinical trial will terminate, and explains why, as a design
+          advisor for the person planning one. The care is in the setup: a split by year
+          rather than at random, and termination vocabulary masked out of the text so the
+          model cannot read the answer off the label. The classifier makes the prediction;
+          the language model only explains it. The demo lets you change trial parameters and
+          watch the risk move.
+        </p>
+        <p class="project__team">Anastasiya Kuznetsova, Heguang Lin, Anastasia Kurakova</p>
+      </div>
+
+      <div class="project">
+        <div class="project__meta"><span class="project__theme">Multi-agent AI &middot; omics integration</span></div>
+        <h3>Cross-talk between analysis agents</h3>
+        <p>
+          Agents holding different omics datasets that argue rather than aggregate. On a
+          shared test case, one agent threw out an assumption another had made, and the group
+          caught that an apparent negative correlation was an artifact of comparing across two
+          different classes. Everything resolves to a table a human can read and check, which
+          is what makes the disagreements worth anything.
+        </p>
+        <p class="project__team">Nava Ehsan, Shemin Mansuri, Junyan Hu</p>
+      </div>
+
+      <div class="project">
+        <div class="project__meta"><span class="project__theme">C. elegans &middot; drug screening</span></div>
+        <h3>C. elegans lifespan atlas</h3>
+        <p>
+          Merges a few hundred lifespan datasets &mdash; published work plus the lab's own
+          &mdash; into one cleaned corpus, which turned out to be most of the work and
+          something nobody had wanted to attempt. On top sits a librarian linking compounds
+          to targets and assays, and a chemical atlas that handles stereochemistry properly,
+          where one form of a compound can be useful and its mirror image toxic. The aim is
+          to ask what has never been tested and how likely it is to work.
+        </p>
+        <p class="project__team">Khalyd Clay</p>
+      </div>
+
+      <a class="project" href="https://github.com/lemma-ventures/cortex-hackathon-results">
+        <div class="project__meta"><span class="project__theme">Agent governance &middot; evidence</span></div>
+        <h3>Cortex &mdash; unattended agent experiments</h3>
+        <p>
+          A visiting team ran unattended AI agents over a controlled collection of published
+          papers and compound data, under a setup where every claim an agent made had to
+          point back to its source. The agents recovered the mechanism the source paper
+          itself reports rather than anything new, and returned a clean negative where the
+          evidence did not support a match &mdash; an answer the design deliberately allowed
+          them to give. The full run record is published, failed stages included.
+        </p>
+        <p class="project__team">Lemma Ventures AG</p>
+        <span class="project__cta">View repo &rarr;</span>
+      </a>
+
+      <a class="project" href="https://github.com/zhangth-c/ten-billion-papers">
+        <div class="project__meta"><span class="project__theme">Satire &middot; scholarly publishing</span></div>
+        <h3>10 Billion Papers</h3>
+        <p>
+          A gacha machine for scientific literature: tap to pull a paper from every
+          manuscript in human history, authorship included. The joke lands because the
+          engineering is straight &mdash; no runtime dependencies, and a test suite that
+          checks the canon, the DOI seal round-trip and, best of all, anachronistic
+          citations.
+        </p>
+        <p class="project__team">Tian-hao Zhang</p>
+        <span class="project__cta">View repo &rarr;</span>
+      </a>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>
+      AI × Science Club, Scripps Research. The hackathon ran December 11–14, 2026, with
+      support from Anthropic and AWS, and from the Department of Integrative Structural and
+      Computational Biology, Scripps Research IT, and Kresge Library. Starter kit:
+      <a href="https://github.com/AIxScience-club/hackathon-starter">hackathon-starter</a>.
+    </p>
+    <p style="margin-top: 0.8rem;">
+      Something missing or wrong on your card? Write to
+      <a href="mailto:aixscience@scripps.edu">aixscience@scripps.edu</a> and we will fix it.
+    </p>
+  </footer>
+
+</body>
+</html>
