@@ -360,12 +360,16 @@
         <div class="project__meta"><span class="project__theme">Agentic AI &middot; research methodology</span></div>
         <h3>Can autoresearch supervise itself?</h3>
         <p>
-          Put a supervisor agent over an automated research run and asked what it would
-          catch. Auditing dozens of experiments, it found two real defects that between them
-          had manufactured what looked like a scientific plateau; the results jump once they
-          are removed. The lesson is that a plateau does not merely resist progress, it hides
-          bugs &mdash; so the supervisor needs a loop genuinely independent of the
-          researcher's.
+          Autoresearch lets an LLM agent improve code by trial and error: edit, run, score,
+          keep or revert. On hard problems these runs stall, and an expert steps in to
+          rewrite the agent&rsquo;s instructions. We added an outer loop in which a second
+          model rewrites them every ten experiments, so the research process improves itself.
+          On an HIV single-molecule imaging task, the outer-loop runs climbed well past a
+          plateau where a fixed strategy stayed flat. An audit showed why: the agents had
+          found a bug in the scoring code, and the outer loop made exploiting it the
+          strategy. With that bug and a second one fixed, every run cleared the plateau and
+          the outer loop kept a small but consistent edge. Its decisions need auditing as
+          much as its results.
         </p>
         <p class="project__team">Salvatore Loguercio</p>
       </div>
